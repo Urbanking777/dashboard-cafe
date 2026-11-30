@@ -838,7 +838,7 @@ const cargarVentas = useCallback(async () => {
           )}
         </article>
       </section>
-
+{admin && (
       <section className="panel history">
         <div className="panel-title">
           <div>
@@ -929,7 +929,7 @@ const cargarVentas = useCallback(async () => {
           </table>
         </div>
       </section>
-
+)}
       <footer>
         Dashboard Café · Hecho para ayudarte a entender y hacer crecer tu negocio.
       </footer>
