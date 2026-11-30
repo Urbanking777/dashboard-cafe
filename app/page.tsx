@@ -188,6 +188,23 @@ const cargarVentas = useCallback(async () => {
   setLoading(true);
   setError("");
 
+  const { data: sesionData } = await supabase.auth.getSession();
+  const usuarioActual = sesionData.session?.user;
+
+  if (!usuarioActual) {
+    setVentas([]);
+    setLoading(false);
+    return;
+  }
+
+  const esAdmin = await comprobarAdmin(usuarioActual.id);
+
+  if (!esAdmin) {
+    setVentas([]);
+    setLoading(false);
+    return;
+  }
+
   let todasLasVentas: Venta[] = [];
   let desde = 0;
   const tamanoBloque = 1000;
@@ -195,7 +212,7 @@ const cargarVentas = useCallback(async () => {
 
   while (continuar) {
     const { data, error: queryError } = await supabase
-      .from("ventas_publicas")
+      .from("ventas_cafe")
       .select("*")
       .order("created_at", { ascending: false })
       .range(desde, desde + tamanoBloque - 1);
@@ -218,8 +235,7 @@ const cargarVentas = useCallback(async () => {
 
   setVentas(todasLasVentas);
   setLoading(false);
-}, []);
-
+}, [comprobarAdmin]);
 
 
   useEffect(() => {
