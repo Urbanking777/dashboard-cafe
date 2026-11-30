@@ -788,6 +788,7 @@ const cargarVentas = useCallback(async () => {
         </article>
       </section>
 )}
+{admin && (      
       <section className="content-grid">
         <article className="panel chart-panel">
           <div className="panel-title">
@@ -838,6 +839,7 @@ const cargarVentas = useCallback(async () => {
           )}
         </article>
       </section>
+  )}
 {admin && (
       <section className="panel history">
         <div className="panel-title">
