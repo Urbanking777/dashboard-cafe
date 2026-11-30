@@ -748,7 +748,7 @@ const cargarVentas = useCallback(async () => {
           </form>
         </section>
       )}
-
+{admin && (
       <section className="metrics">
         <article className="metric">
           <div className="metric-head">
@@ -786,7 +786,7 @@ const cargarVentas = useCallback(async () => {
           <small>Bolsas vendidas</small>
         </article>
       </section>
-
+)}
       <section className="content-grid">
         <article className="panel chart-panel">
           <div className="panel-title">
