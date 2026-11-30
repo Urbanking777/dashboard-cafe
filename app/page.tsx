@@ -509,6 +509,7 @@ const cargarVentas = useCallback(async () => {
           )}
         </div>
       </header>
+{admin && (
 <section className="metrics" style={{ marginBottom: 24 }}>
   <article className="metric">
     <div className="metric-head">
@@ -574,7 +575,7 @@ const cargarVentas = useCallback(async () => {
 
   </article>
 </section>
-
+)}
 
       <section className="welcome">
         <div>
