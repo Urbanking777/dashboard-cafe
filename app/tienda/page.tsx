@@ -178,7 +178,7 @@ export default function TiendaPage() {
             "Esta cuenta no tiene el rol de cliente."
           );
         } else {
-          setMensaje("¡Bienvenido a Tienda Café!");
+          setMensaje("¡Bienvenido a Granos Nobles!");
         }
       }
     }
@@ -286,7 +286,7 @@ export default function TiendaPage() {
         <header style={{ textAlign: "center", marginBottom: "28px" }}>
           <div style={{ fontSize: "42px" }}>☕</div>
           <h1 style={{ color: "#3f563b", margin: "8px 0" }}>
-            Tienda Café
+            Granos Nobles
           </h1>
           <p style={{ color: "#666" }}>
             Café en grano y molido, preparado para ti
