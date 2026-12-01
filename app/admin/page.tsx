@@ -897,9 +897,10 @@ await cargarPedidos();
             </div>
           )}
         </article>
-      </section>
-  )}
-{admin && (
+            </section>
+      )}
+
+      {admin && (
       <section className="panel history">
         <div className="panel-title">
           <div>
