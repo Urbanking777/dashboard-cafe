@@ -203,17 +203,4 @@ export default function Home() {
     </main>
   );
 }
-.welcome-card {
-  transition: transform 220ms ease, box-shadow 220ms ease;
-}
 
-.welcome-card:hover,
-.welcome-card:focus-visible {
-  transform: translateY(-7px);
-  box-shadow: 0 24px 48px rgba(20, 30, 20, 0.28);
-}
-
-.welcome-card:focus-visible {
-  outline: 3px solid #c9a66b;
-  outline-offset: 4px;
-}
