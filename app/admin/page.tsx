@@ -990,8 +990,9 @@ await cargarPedidos();
             </tbody>
           </table>
        
-        </div>
+                </div>
       </section>
+      )}
 
       {admin && (
         <section className="panel history" style={{ marginTop: 24 }}>
