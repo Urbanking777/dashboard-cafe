@@ -988,10 +988,104 @@ await cargarPedidos();
               )}
             </tbody>
           </table>
+       
         </div>
       </section>
-)}
+
+      {admin && (
+        <section className="panel history" style={{ marginTop: 24 }}>
+          <div className="panel-title">
+            <div>
+              <h2>Pedidos de clientes</h2>
+              <p>Pedidos realizados desde la tienda</p>
+            </div>
+
+            <div className="history-actions">
+              <span className="count">{pedidos.length} pedidos</span>
+              <button
+                className="refresh"
+                type="button"
+                onClick={() => void cargarPedidos()}
+              >
+                <RefreshCw size={15} /> Actualizar
+              </button>
+            </div>
+          </div>
+
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Cliente</th>
+                  <th>Producto</th>
+                  <th>Tueste</th>
+                  <th>Gramaje</th>
+                  <th>Cantidad</th>
+                  <th>Entrega</th>
+                  <th>Forma de pago</th>
+                  <th>Estado</th>
+                  <th className="right">Total</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {pedidos.map((p) => (
+                  <tr key={p.id}>
+                    <td>
+                      {new Date(p.created_at).toLocaleString("es-MX", {
+                        dateStyle: "medium",
+                        timeStyle: "short",
+                      })}
+                    </td>
+                    <td>{p.cliente_id}</td>
+                    <td>
+                      {p.presentacion === "grano" ? "En grano" : "Molido"}
+                    </td>
+                    <td className="capitalize">{p.tueste}</td>
+                    <td>
+                      {p.gramos >= 1000
+                        ? `${p.gramos / 1000} kg`
+                        : `${p.gramos} g`}
+                    </td>
+                    <td>{p.cantidad}</td>
+                    <td>
+                      {p.entrega}
+                      {p.direccion_entrega
+                        ? ` · ${p.direccion_entrega}`
+                        : ""}
+                    </td>
+                    <td>{p.forma_pago}</td>
+                    <td>{p.estado}</td>
+                    <td className="right amount">
+                      {money(Number(p.total_mxn))}
+                    </td>
+                  </tr>
+                ))}
+
+                {loadingPedidos && (
+                  <tr>
+                    <td colSpan={10} className="no-data">
+                      Cargando pedidos…
+                    </td>
+                  </tr>
+                )}
+
+                {!loadingPedidos && pedidos.length === 0 && (
+                  <tr>
+                    <td colSpan={10} className="no-data">
+                      Todavía no hay pedidos de clientes.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
       <footer>
+
         Dashboard Café · Hecho para ayudarte a entender y hacer crecer tu negocio.
       </footer>
     </main>
