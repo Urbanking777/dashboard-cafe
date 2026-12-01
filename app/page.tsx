@@ -95,13 +95,13 @@ export default function Home() {
           <Link
             href="/tienda"
             style={{
-              background: "#fffaf2",
+              background: "rgba(255, 250, 242, 0.96)",
               padding: "32px",
               borderRadius: "24px",
               textDecoration: "none",
               color: "#3b3028",
               border: "1px solid #e3d6c4",
-              boxShadow: "0 14px 35px rgba(59, 48, 40, 0.08)",
+              boxShadow: "0 18px 45px rgba(20, 30, 20, 0.22)",
               display: "flex",
               flexDirection: "column",
               minHeight: "270px",
@@ -142,7 +142,7 @@ export default function Home() {
           <Link
             href="/admin"
             style={{
-              background: "#263d2d",
+              background: "rgba(38, 61, 45, 0.97)",
               padding: "32px",
               borderRadius: "24px",
               textDecoration: "none",
