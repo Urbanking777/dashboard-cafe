@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Granos Nobles",
   description: "Tienda de café y plataforma de administración de Granos Nobles",
-};
+
 
   manifest: "/manifest.json",
 
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Dashboard Café",
+    title: "Granos Nobles",
   },
 };
 
