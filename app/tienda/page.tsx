@@ -695,7 +695,8 @@ export default function TiendaPage() {
     {formatoDinero(total)}
   </strong>
 </div>
-                <button
+</div>
+<button
   type="submit"
   disabled={enviandoPedido}
   style={{
