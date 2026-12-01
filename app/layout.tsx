@@ -3,8 +3,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Dashboard Café",
-  description: "Panel de control de ventas de café en grano y molido",
+  title: "Granos Nobles",
+  description: "Tienda de café y plataforma de administración de Granos Nobles",
+};
 
   manifest: "/manifest.json",
 
