@@ -1,7 +1,30 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
+
+type Pedido = {
+  id: string;
+  created_at: string;
+  presentacion: string;
+  tueste: string;
+  gramos: number;
+  cantidad: number;
+  subtotal_mxn: number;
+  entrega: string;
+  direccion_entrega: string | null;
+  costo_entrega_mxn: number;
+  total_mxn: number;
+  forma_pago: string;
+  estado: string;
+};
+
+const formatoDinero = (cantidad: number) =>
+  new Intl.NumberFormat("es-MX", {
+    style: "currency",
+    currency: "MXN",
+  }).format(cantidad);
 
 export default function TiendaPage() {
   const [modo, setModo] = useState<"registro" | "login">("registro");
@@ -10,8 +33,43 @@ export default function TiendaPage() {
   const [mensaje, setMensaje] = useState("");
   const [error, setError] = useState("");
   const [cargando, setCargando] = useState(false);
+
   const [sesionActiva, setSesionActiva] = useState(false);
   const [emailUsuario, setEmailUsuario] = useState("");
+  const [usuarioId, setUsuarioId] = useState("");
+
+  const [presentacion, setPresentacion] = useState("grano");
+  const [tueste, setTueste] = useState("medio");
+  const [gramos, setGramos] = useState(250);
+  const [cantidad, setCantidad] = useState(1);
+  const [entrega, setEntrega] = useState("recoger");
+  const [direccion, setDireccion] = useState("");
+  const [formaPago, setFormaPago] = useState("transferencia");
+
+  const [pedidos, setPedidos] = useState<Pedido[]>([]);
+  const [enviandoPedido, setEnviandoPedido] = useState(false);
+
+  const precioBase = presentacion === "molido" ? 125 : 55;
+  const subtotal = (precioBase * gramos * cantidad) / 500;
+  const costoEntrega = entrega === "domicilio" ? 50 : 0;
+  const total = subtotal + costoEntrega;
+
+  async function cargarPedidos(userId: string) {
+    if (!supabase) return;
+
+    const { data, error: consultaError } = await supabase
+      .from("pedidos_cafe")
+      .select("*")
+      .eq("cliente_id", userId)
+      .order("created_at", { ascending: false });
+
+    if (consultaError) {
+      setError("No se pudieron cargar tus pedidos.");
+      return;
+    }
+
+    setPedidos((data ?? []) as Pedido[]);
+  }
 
   async function comprobarCliente(userId: string, userEmail: string) {
     if (!supabase) return false;
@@ -26,8 +84,10 @@ export default function TiendaPage() {
       return false;
     }
 
+    setUsuarioId(userId);
     setEmailUsuario(userEmail);
     setSesionActiva(true);
+    await cargarPedidos(userId);
     return true;
   }
 
@@ -63,7 +123,7 @@ export default function TiendaPage() {
     e.preventDefault();
 
     if (!supabase) {
-      setError("No se pudo conectar con el sistema. Intenta más tarde.");
+      setError("No se pudo conectar con el sistema.");
       return;
     }
 
@@ -93,7 +153,7 @@ export default function TiendaPage() {
         }
       } else {
         setMensaje(
-          "¡Registro realizado! Revisa tu correo electrónico y confirma tu cuenta antes de iniciar sesión."
+          "Registro realizado. Revisa tu correo y confirma tu cuenta antes de iniciar sesión."
         );
         setModo("login");
       }
@@ -105,7 +165,7 @@ export default function TiendaPage() {
         });
 
       if (loginError) {
-        setError("Correo o contraseña incorrectos. Verifica tus datos.");
+        setError("Correo o contraseña incorrectos.");
       } else if (data.user) {
         const esCliente = await comprobarCliente(
           data.user.id,
@@ -115,7 +175,7 @@ export default function TiendaPage() {
         if (!esCliente) {
           await supabase.auth.signOut();
           setError(
-            "Esta cuenta no tiene el rol de cliente. Utiliza el acceso correspondiente."
+            "Esta cuenta no tiene el rol de cliente."
           );
         } else {
           setMensaje("¡Bienvenido a Tienda Café!");
@@ -126,75 +186,116 @@ export default function TiendaPage() {
     setCargando(false);
   }
 
+  async function crearPedido(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    if (!supabase || !usuarioId) return;
+
+    if (entrega === "domicilio" && !direccion.trim()) {
+      setError("Escribe la dirección de entrega.");
+      return;
+    }
+
+    setEnviandoPedido(true);
+    setError("");
+    setMensaje("");
+
+    const { error: pedidoError } = await supabase
+      .from("pedidos_cafe")
+      .insert({
+        cliente_id: usuarioId,
+        presentacion,
+        tueste,
+        gramos,
+        cantidad,
+        entrega,
+        direccion_entrega:
+          entrega === "domicilio" ? direccion.trim() : null,
+        forma_pago: formaPago,
+        estado: "pendiente",
+      });
+
+    if (pedidoError) {
+      setError("No se pudo registrar el pedido: " + pedidoError.message);
+    } else {
+      setMensaje(
+        "¡Pedido registrado! El administrador podrá revisarlo y confirmar los detalles."
+      );
+      setDireccion("");
+      setCantidad(1);
+      await cargarPedidos(usuarioId);
+    }
+
+    setEnviandoPedido(false);
+  }
+
   async function cerrarSesion() {
     if (!supabase) return;
 
     await supabase.auth.signOut();
     setSesionActiva(false);
+    setUsuarioId("");
     setEmailUsuario("");
+    setPedidos([]);
     setEmail("");
     setPassword("");
     setMensaje("Has cerrado sesión correctamente.");
     setError("");
   }
 
+  const etiqueta: React.CSSProperties = {
+    display: "block",
+    color: "#333",
+    fontWeight: 600,
+    marginBottom: "14px",
+    fontSize: "14px",
+  };
+
+  const campo: React.CSSProperties = {
+    display: "block",
+    width: "100%",
+    boxSizing: "border-box",
+    padding: "12px",
+    border: "1px solid #d8d8d0",
+    borderRadius: "8px",
+    marginTop: "7px",
+    fontSize: "15px",
+    background: "#fff",
+  };
+
+  const boton: React.CSSProperties = {
+    background: "#526b4d",
+    color: "#fff",
+    border: "none",
+    padding: "13px",
+    borderRadius: "8px",
+    cursor: "pointer",
+    fontWeight: 600,
+  };
+
   return (
     <main
       style={{
         minHeight: "100vh",
         background: "#f7f7f2",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "24px",
+        padding: "24px 16px",
         fontFamily: "Arial, sans-serif",
       }}
     >
-      <section
-        style={{
-          width: "100%",
-          maxWidth: "430px",
-          background: "#ffffff",
-          padding: "32px",
-          borderRadius: "18px",
-          boxShadow: "0 8px 30px rgba(0,0,0,0.08)",
-        }}
-      >
-        <div style={{ textAlign: "center", marginBottom: "28px" }}>
+      <div style={{ maxWidth: "850px", margin: "0 auto" }}>
+        <header style={{ textAlign: "center", marginBottom: "28px" }}>
           <div style={{ fontSize: "42px" }}>☕</div>
           <h1 style={{ color: "#3f563b", margin: "8px 0" }}>
             Tienda Café
           </h1>
-          <p style={{ color: "#666", margin: 0 }}>
-            Tu café favorito, directo a tu puerta
+          <p style={{ color: "#666" }}>
+            Café en grano y molido, preparado para ti
           </p>
-        </div>
+        </header>
 
-        {sesionActiva ? (
-          <div style={{ textAlign: "center" }}>
-            <h2 style={{ color: "#3f563b" }}>¡Hola!</h2>
-            <p>Has iniciado sesión como:</p>
-            <strong>{emailUsuario}</strong>
-            <p style={{ color: "#666", marginTop: "20px" }}>
-              Próximamente podrás elegir tu café y realizar tus pedidos desde
-              aquí.
-            </p>
-            <button
-              onClick={cerrarSesion}
-              style={botonSecundario}
-            >
-              Cerrar sesión
-            </button>
-          </div>
-        ) : (
-          <>
-            <div
-              style={{
-                display: "flex",
-                gap: "10px",
-                marginBottom: "24px",
-              }}
-            >
+        {!sesionActiva ? (
+          <section style={tarjeta}>
+            <div style={{ display: "flex", gap: "10px", marginBottom: "24px" }}>
               <button
                 type="button"
                 onClick={() => {
@@ -202,7 +303,12 @@ export default function TiendaPage() {
                   setMensaje("");
                   setError("");
                 }}
-                style={modo === "registro" ? botonActivo : botonPestana}
+                style={{
+                  ...boton,
+                  flex: 1,
+                  background: modo === "registro" ? "#526b4d" : "#e9e9e2",
+                  color: modo === "registro" ? "#fff" : "#444",
+                }}
               >
                 Crear cuenta
               </button>
@@ -214,7 +320,12 @@ export default function TiendaPage() {
                   setMensaje("");
                   setError("");
                 }}
-                style={modo === "login" ? botonActivo : botonPestana}
+                style={{
+                  ...boton,
+                  flex: 1,
+                  background: modo === "login" ? "#526b4d" : "#e9e9e2",
+                  color: modo === "login" ? "#fff" : "#444",
+                }}
               >
                 Iniciar sesión
               </button>
@@ -228,8 +339,8 @@ export default function TiendaPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="tu@correo.com"
                   style={campo}
+                  placeholder="tu@correo.com"
                 />
               </label>
 
@@ -241,20 +352,15 @@ export default function TiendaPage() {
                   minLength={6}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Mínimo 6 caracteres"
                   style={campo}
+                  placeholder="Mínimo 6 caracteres"
                 />
               </label>
 
               <button
                 type="submit"
                 disabled={cargando}
-                style={{
-                  ...botonActivo,
-                  width: "100%",
-                  marginTop: "10px",
-                  opacity: cargando ? 0.7 : 1,
-                }}
+                style={{ ...boton, width: "100%" }}
               >
                 {cargando
                   ? "Procesando..."
@@ -263,83 +369,259 @@ export default function TiendaPage() {
                     : "Entrar a mi cuenta"}
               </button>
             </form>
+          </section>
+        ) : (
+          <>
+            <section style={tarjeta}>
+              <div style={{ display: "flex", justifyContent: "space-between", gap: "12px", flexWrap: "wrap" }}>
+                <div>
+                  <h2 style={{ color: "#3f563b", marginTop: 0 }}>
+                    ¡Hola!
+                  </h2>
+                  <p style={{ color: "#666", marginBottom: 0 }}>
+                    {emailUsuario}
+                  </p>
+                </div>
+                <button onClick={cerrarSesion} style={boton}>
+                  Cerrar sesión
+                </button>
+              </div>
+            </section>
+
+            <section style={tarjeta}>
+              <h2 style={{ color: "#3f563b", marginTop: 0 }}>
+                Haz tu pedido
+              </h2>
+
+              <form onSubmit={crearPedido}>
+                <label style={etiqueta}>
+                  Presentación
+                  <select
+                    value={presentacion}
+                    onChange={(e) => setPresentacion(e.target.value)}
+                    style={campo}
+                  >
+                    <option value="grano">Café en grano</option>
+                    <option value="molido">Café molido</option>
+                  </select>
+                </label>
+
+                <label style={etiqueta}>
+                  Tipo de tueste
+                  <select
+                    value={tueste}
+                    onChange={(e) => setTueste(e.target.value)}
+                    style={campo}
+                  >
+                    <option value="claro">Claro</option>
+                    <option value="medio">Medio</option>
+                    <option value="oscuro">Oscuro</option>
+                  </select>
+                </label>
+
+                <label style={etiqueta}>
+                  Gramaje
+                  <select
+                    value={gramos}
+                    onChange={(e) => setGramos(Number(e.target.value))}
+                    style={campo}
+                  >
+                    <option value={250}>250 gramos</option>
+                    <option value={500}>500 gramos</option>
+                    <option value={1000}>1 kilogramo</option>
+                  </select>
+                </label>
+
+                <label style={etiqueta}>
+                  Cantidad de bolsas
+                  <input
+                    type="number"
+                    min={1}
+                    max={50}
+                    value={cantidad}
+                    onChange={(e) =>
+                      setCantidad(Math.max(1, Number(e.target.value)))
+                    }
+                    style={campo}
+                  />
+                </label>
+
+                <h3 style={{ color: "#3f563b" }}>
+                  Forma de entrega
+                </h3>
+
+                <label style={etiqueta}>
+                  <input
+                    type="radio"
+                    name="entrega"
+                    value="recoger"
+                    checked={entrega === "recoger"}
+                    onChange={() => setEntrega("recoger")}
+                  />{" "}
+                  Recoger en el local — Gratis
+                </label>
+
+                <label style={etiqueta}>
+                  <input
+                    type="radio"
+                    name="entrega"
+                    value="domicilio"
+                    checked={entrega === "domicilio"}
+                    onChange={() => setEntrega("domicilio")}
+                  />{" "}
+                  Entrega a domicilio — $50 MXN
+                </label>
+
+                {entrega === "domicilio" && (
+                  <label style={etiqueta}>
+                    Dirección de entrega
+                    <textarea
+                      required
+                      value={direccion}
+                      onChange={(e) => setDireccion(e.target.value)}
+                      style={{ ...campo, minHeight: "85px" }}
+                      placeholder="Calle, número, colonia y referencias"
+                    />
+                  </label>
+                )}
+
+                <h3 style={{ color: "#3f563b" }}>
+                  Forma de pago
+                </h3>
+
+                <label style={etiqueta}>
+                  <input
+                    type="radio"
+                    name="pago"
+                    value="transferencia"
+                    checked={formaPago === "transferencia"}
+                    onChange={() => setFormaPago("transferencia")}
+                  />{" "}
+                  Transferencia bancaria
+                </label>
+
+                <label style={etiqueta}>
+                  <input
+                    type="radio"
+                    name="pago"
+                    value="contra_entrega"
+                    checked={formaPago === "contra_entrega"}
+                    onChange={() => setFormaPago("contra_entrega")}
+                  />{" "}
+                  Pago contra entrega
+                </label>
+
+                <div
+                  style={{
+                    background: "#f1f4ed",
+                    padding: "18px",
+                    borderRadius: "10px",
+                    margin: "20px 0",
+                  }}
+                >
+                  <p>Subtotal: <strong>{formatoDinero(subtotal)}</strong></p>
+                  <p>Entrega: <strong>{formatoDinero(costoEntrega)}</strong></p>
+                  <h2 style={{ color: "#3f563b", marginBottom: 0 }}>
+                    Total: {formatoDinero(total)}
+                  </h2>
+                  <small style={{ color: "#666" }}>
+                    El precio definitivo se calcula también en el sistema.
+                  </small>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={enviandoPedido}
+                  style={{ ...boton, width: "100%" }}
+                >
+                  {enviandoPedido ? "Registrando pedido..." : "Realizar pedido"}
+                </button>
+              </form>
+            </section>
+
+            <section style={tarjeta}>
+              <h2 style={{ color: "#3f563b", marginTop: 0 }}>
+                Mis pedidos
+              </h2>
+
+              {pedidos.length === 0 ? (
+                <p style={{ color: "#666" }}>
+                  Todavía no tienes pedidos registrados.
+                </p>
+              ) : (
+                pedidos.map((pedido) => (
+                  <article
+                    key={pedido.id}
+                    style={{
+                      borderTop: "1px solid #e5e5df",
+                      padding: "16px 0",
+                    }}
+                  >
+                    <strong>
+                      Pedido del{" "}
+                      {new Date(pedido.created_at).toLocaleDateString("es-MX")}
+                    </strong>
+                    <p style={{ margin: "8px 0" }}>
+                      {pedido.presentacion === "grano" ? "En grano" : "Molido"} ·{" "}
+                      {pedido.gramos} g · {pedido.cantidad} bolsa(s)
+                    </p>
+                    <p style={{ margin: "8px 0" }}>
+                      Tueste: {pedido.tueste} · Entrega:{" "}
+                      {pedido.entrega === "domicilio" ? "A domicilio" : "Recoger"}
+                    </p>
+                    <p style={{ margin: "8px 0" }}>
+                      Pago:{" "}
+                      {pedido.forma_pago === "transferencia"
+                        ? "Transferencia"
+                        : "Contra entrega"}
+                    </p>
+                    <p style={{ margin: "8px 0" }}>
+                      Estado: <strong>{pedido.estado}</strong>
+                    </p>
+                    <strong style={{ color: "#3f563b" }}>
+                      Total: {formatoDinero(Number(pedido.total_mxn))}
+                    </strong>
+                  </article>
+                ))
+              )}
+            </section>
           </>
         )}
 
         {mensaje && (
-          <p
-            style={{
-              background: "#edf5e9",
-              color: "#3f563b",
-              padding: "12px",
-              borderRadius: "8px",
-              marginTop: "18px",
-              fontSize: "14px",
-            }}
-          >
+          <p style={mensajeEstilo}>
             {mensaje}
           </p>
         )}
 
         {error && (
-          <p
-            style={{
-              background: "#fff0f0",
-              color: "#a32626",
-              padding: "12px",
-              borderRadius: "8px",
-              marginTop: "18px",
-              fontSize: "14px",
-            }}
-          >
+          <p style={errorEstilo}>
             {error}
           </p>
         )}
-      </section>
+      </div>
     </main>
   );
 }
 
-const etiqueta: React.CSSProperties = {
-  display: "block",
-  color: "#333",
-  fontWeight: 600,
-  marginBottom: "16px",
-  fontSize: "14px",
+const tarjeta: React.CSSProperties = {
+  background: "#fff",
+  padding: "24px",
+  borderRadius: "14px",
+  marginBottom: "20px",
+  boxShadow: "0 5px 20px rgba(0,0,0,0.05)",
 };
 
-const campo: React.CSSProperties = {
-  display: "block",
-  width: "100%",
-  boxSizing: "border-box",
-  padding: "13px",
-  border: "1px solid #d8d8d0",
+const mensajeEstilo: React.CSSProperties = {
+  background: "#edf5e9",
+  color: "#3f563b",
+  padding: "14px",
   borderRadius: "8px",
-  marginTop: "7px",
-  fontSize: "15px",
 };
 
-const botonActivo: React.CSSProperties = {
-  background: "#526b4d",
-  color: "#fff",
-  border: "none",
-  padding: "13px",
+const errorEstilo: React.CSSProperties = {
+  background: "#fff0f0",
+  color: "#a32626",
+  padding: "14px",
   borderRadius: "8px",
-  cursor: "pointer",
-  fontWeight: 600,
-};
-
-const botonPestana: React.CSSProperties = {
-  flex: 1,
-  background: "#f0f0eb",
-  color: "#444",
-  border: "none",
-  padding: "12px 8px",
-  borderRadius: "8px",
-  cursor: "pointer",
-};
-
-const botonSecundario: React.CSSProperties = {
-  ...botonActivo,
-  marginTop: "20px",
 };
