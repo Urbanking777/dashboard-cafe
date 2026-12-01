@@ -696,20 +696,20 @@ export default function TiendaPage() {
   </strong>
 </div>
                 <button
-                  type="submit"
-                  disabled={enviandoPedido}
-                 style={{
-  ...boton,
-  width: "100%",
-  padding: "17px",
-  borderRadius: "30px",
-  fontSize: "17px",
-  background: "#3f563b",
-  boxShadow: "0 4px 12px rgba(63,86,59,0.2)",
-}}
-                >
-                  {enviandoPedido ? "Registrando pedido..." : "Realizar pedido"}
-                </button>
+  type="submit"
+  disabled={enviandoPedido}
+  style={{
+    ...boton,
+    width: "100%",
+    padding: "17px",
+    borderRadius: "30px",
+    fontSize: "17px",
+    background: "#3f563b",
+    boxShadow: "0 4px 12px rgba(63,86,59,0.2)",
+  }}
+>
+  {enviandoPedido ? "Registrando pedido..." : "Realizar pedido"}
+</button>
               </form>
             </section>
 
