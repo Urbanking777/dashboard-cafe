@@ -94,6 +94,7 @@ export default function Home() {
         >
           <Link
             href="/tienda"
+            className="welcome-card"
             style={{
               background: "rgba(255, 250, 242, 0.96)",
               padding: "32px",
@@ -141,6 +142,7 @@ export default function Home() {
 
           <Link
             href="/admin"
+            className="welcome-card"
             style={{
               background: "rgba(38, 61, 45, 0.97)",
               padding: "32px",
@@ -200,4 +202,18 @@ export default function Home() {
       </section>
     </main>
   );
+}
+.welcome-card {
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.welcome-card:hover,
+.welcome-card:focus-visible {
+  transform: translateY(-7px);
+  box-shadow: 0 24px 48px rgba(20, 30, 20, 0.28);
+}
+
+.welcome-card:focus-visible {
+  outline: 3px solid #c9a66b;
+  outline-offset: 4px;
 }
