@@ -407,12 +407,21 @@ export default function TiendaPage() {
                 </label>
 <div style={{ marginTop: 20, marginBottom: 20 }}>
   <img
-    src="/productos-cafe.png"
-    alt="Café en grano y café molido Granos Nobles"
+    src={
+      presentacion === "grano"
+        ? "/cafe-grano.jpg"
+        : "/cafe-molido.png"
+    }
+    alt={
+      presentacion === "grano"
+        ? "Café en grano Granos Nobles"
+        : "Café molido Granos Nobles"
+    }
     style={{
       width: "100%",
       maxWidth: 520,
-      height: "auto",
+      height: 320,
+      objectFit: "contain",
       display: "block",
       margin: "0 auto",
       borderRadius: 14,
