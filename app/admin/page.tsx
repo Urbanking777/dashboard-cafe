@@ -253,10 +253,50 @@ const cargarVentas = useCallback(async () => {
   setVentas(todasLasVentas);
   setLoading(false);
 }, [comprobarAdmin]);
+const cargarPedidos = useCallback(async () => {
+  if (!supabase) {
+    setPedidos([]);
+    setLoadingPedidos(false);
+    return;
+  }
 
+  setLoadingPedidos(true);
+
+  const { data: sesionData } = await supabase.auth.getSession();
+  const usuarioActual = sesionData.session?.user;
+
+  if (!usuarioActual) {
+    setPedidos([]);
+    setLoadingPedidos(false);
+    return;
+  }
+
+  const esAdmin = await comprobarAdmin(usuarioActual.id);
+
+  if (!esAdmin) {
+    setPedidos([]);
+    setLoadingPedidos(false);
+    return;
+  }
+
+  const { data, error: queryError } = await supabase
+    .from("pedidos_cafe")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (queryError) {
+    setError(queryError.message);
+    setPedidos([]);
+  } else {
+    setPedidos((data ?? []) as Pedido[]);
+  }
+
+  setLoadingPedidos(false);
+}, [comprobarAdmin]);
 
   useEffect(() => {
     void cargarVentas();
+    void cargarPedidos();
 
     if (!supabase) return;
 
@@ -283,7 +323,7 @@ const cargarVentas = useCallback(async () => {
     return () => {
       activo = false;
     };
-  }, [cargarVentas, comprobarAdmin]);
+  }, [cargarVentas, cargarPedidos, comprobarAdmin]);
 
   const iniciarSesion = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
