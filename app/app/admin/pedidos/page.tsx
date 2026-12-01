@@ -88,7 +88,7 @@ export default function AdministrarPedidosPage() {
     const lista = (data ?? []) as Pedido[];
     const idsClientes = [...new Set(lista.map((p) => p.cliente_id))];
 
-    let correos: Record<string, string> = {};
+    const correos: Record<string, string> = {};
 
     if (idsClientes.length > 0) {
       const { data: perfiles } = await supabase
