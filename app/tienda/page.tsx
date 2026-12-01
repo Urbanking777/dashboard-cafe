@@ -405,7 +405,20 @@ export default function TiendaPage() {
                     <option value="molido">Café molido</option>
                   </select>
                 </label>
-
+<div style={{ marginTop: 20, marginBottom: 20 }}>
+  <img
+    src="/productos-cafe.png"
+    alt="Café en grano y café molido Granos Nobles"
+    style={{
+      width: "100%",
+      maxWidth: 520,
+      height: "auto",
+      display: "block",
+      margin: "0 auto",
+      borderRadius: 14,
+    }}
+  />
+</div>
                 <label style={etiqueta}>
                   Tipo de tueste
                   <select
