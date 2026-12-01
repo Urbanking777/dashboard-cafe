@@ -394,79 +394,195 @@ export default function TiendaPage() {
               </h2>
 
               <form onSubmit={crearPedido}>
-                <label style={etiqueta}>
-                  Presentación
-                  <select
-                    value={presentacion}
-                    onChange={(e) => setPresentacion(e.target.value)}
-                    style={campo}
-                  >
-                    <option value="grano">Café en grano</option>
-                    <option value="molido">Café molido</option>
-                  </select>
-                </label>
-<div style={{ marginTop: 20, marginBottom: 20 }}>
-  <img
-    src={
-      presentacion === "grano"
-        ? "/cafe-grano.jpg"
-        : "/cafe-molido.jpg"
-    }
-    alt={
-      presentacion === "grano"
-        ? "Café en grano Granos Nobles"
-        : "Café molido Granos Nobles"
-    }
-    style={{
-      width: "100%",
-      maxWidth: 520,
-      height: 320,
-      objectFit: "contain",
-      display: "block",
-      margin: "0 auto",
-      borderRadius: 14,
-    }}
-  />
+                <div style={{
+  marginBottom: 30,
+}}>
+  <h2 style={{
+    color: "#263d25",
+    fontSize: 28,
+    marginBottom: 8,
+  }}>
+    Nuestros cafés
+  </h2>
+
+  <p style={{
+    color: "#777",
+    marginBottom: 20,
+  }}>
+    Selecciona tu presentación y personaliza tu pedido.
+  </p>
+
+  <div style={{
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
+    gap: 20,
+  }}>
+    <button
+      type="button"
+      onClick={() => setPresentacion("grano")}
+      style={{
+        padding: 12,
+        borderRadius: 18,
+        border: presentacion === "grano"
+          ? "3px solid #526b4d"
+          : "1px solid #e5e5df",
+        background: presentacion === "grano"
+          ? "#f1f5ed"
+          : "#fff",
+        cursor: "pointer",
+        textAlign: "center",
+        boxShadow: presentacion === "grano"
+          ? "0 5px 18px rgba(82,107,77,0.15)"
+          : "0 3px 12px rgba(0,0,0,0.04)",
+      }}
+    >
+      <img
+        src="/cafe-grano.jpg"
+        alt="Café en grano"
+        style={{
+          width: "100%",
+          height: 220,
+          objectFit: "cover",
+          borderRadius: 12,
+        }}
+      />
+
+      <h2 style={{ color: "#263d25", marginBottom: 5 }}>
+        Café en grano
+      </h2>
+
+      <p style={{ color: "#777", margin: 5 }}>
+        500 gramos
+      </p>
+
+      <strong style={{
+        color: "#526b4d",
+        fontSize: 27,
+      }}>
+        {formatoDinero(55)}
+      </strong>
+
+      <div style={{
+        marginTop: 12,
+        padding: 12,
+        borderRadius: 30,
+        background: presentacion === "grano"
+          ? "#526b4d"
+          : "#f0f0e9",
+        color: presentacion === "grano" ? "#fff" : "#333",
+        fontWeight: 700,
+      }}>
+        {presentacion === "grano" ? "✓ Seleccionado" : "Seleccionar"}
+      </div>
+    </button>
+
+    <button
+      type="button"
+      onClick={() => setPresentacion("molido")}
+      style={{
+        padding: 12,
+        borderRadius: 18,
+        border: presentacion === "molido"
+          ? "3px solid #526b4d"
+          : "1px solid #e5e5df",
+        background: presentacion === "molido"
+          ? "#f1f5ed"
+          : "#fff",
+        cursor: "pointer",
+        textAlign: "center",
+        boxShadow: presentacion === "molido"
+          ? "0 5px 18px rgba(82,107,77,0.15)"
+          : "0 3px 12px rgba(0,0,0,0.04)",
+      }}
+    >
+      <img
+        src="/cafe-molido.jpg"
+        alt="Café molido"
+        style={{
+          width: "100%",
+          height: 220,
+          objectFit: "cover",
+          borderRadius: 12,
+        }}
+      />
+
+      <h2 style={{ color: "#263d25", marginBottom: 5 }}>
+        Café molido
+      </h2>
+
+      <p style={{ color: "#777", margin: 5 }}>
+        500 gramos
+      </p>
+
+      <strong style={{
+        color: "#526b4d",
+        fontSize: 27,
+      }}>
+        {formatoDinero(125)}
+      </strong>
+
+      <div style={{
+        marginTop: 12,
+        padding: 12,
+        borderRadius: 30,
+        background: presentacion === "molido"
+          ? "#526b4d"
+          : "#f0f0e9",
+        color: presentacion === "molido" ? "#fff" : "#333",
+        fontWeight: 700,
+      }}>
+        {presentacion === "molido" ? "✓ Seleccionado" : "Seleccionar"}
+      </div>
+    </button>
+  </div>
 </div>
-                <label style={etiqueta}>
-                  Tipo de tueste
-                  <select
-                    value={tueste}
-                    onChange={(e) => setTueste(e.target.value)}
-                    style={campo}
-                  >
-                    <option value="claro">Claro</option>
-                    <option value="medio">Medio</option>
-                    <option value="oscuro">Oscuro</option>
-                  </select>
-                </label>
+              <div style={{
+  display: "grid",
+  gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+  gap: 18,
+  marginTop: 25,
+  marginBottom: 25,
+}}>
+  <label style={etiqueta}>
+    ☕ Tueste
+    <select
+      value={tueste}
+      onChange={(e) => setTueste(e.target.value)}
+      style={campo}
+    >
+      <option value="claro">Claro</option>
+      <option value="medio">Medio</option>
+      <option value="oscuro">Oscuro</option>
+    </select>
+  </label>
 
-                <label style={etiqueta}>
-                  Gramaje
-                  <select
-                    value={gramos}
-                    onChange={(e) => setGramos(Number(e.target.value))}
-                    style={campo}
-                  >
-                    <option value={250}>250 gramos</option>
-                    <option value={500}>500 gramos</option>
-                    <option value={1000}>1 kilogramo</option>
-                  </select>
-                </label>
+  <label style={etiqueta}>
+    ⚖️ Gramaje
+    <select
+      value={gramos}
+      onChange={(e) => setGramos(Number(e.target.value))}
+      style={campo}
+    >
+      <option value={250}>250 gramos</option>
+      <option value={500}>500 gramos</option>
+      <option value={1000}>1 kilogramo</option>
+    </select>
+  </label>
 
-                <label style={etiqueta}>
-                  Cantidad de bolsas
-                  <input
-                    type="number"
-                    min={1}
-                    max={50}
-                    value={cantidad}
-                    onChange={(e) =>
-                      setCantidad(Math.max(1, Number(e.target.value)))
-                    }
-                    style={campo}
-                  />
-                </label>
+  <label style={etiqueta}>
+    📦 Cantidad
+    <input
+      type="number"
+      min={1}
+      max={50}
+      value={cantidad}
+      onChange={(e) =>
+        setCantidad(Math.max(1, Number(e.target.value)))
+      }
+      style={campo}
+    />
+  </label>
+</div>
 
                 <h3 style={{ color: "#3f563b" }}>
                   Forma de entrega
@@ -541,20 +657,56 @@ export default function TiendaPage() {
                     margin: "20px 0",
                   }}
                 >
-                  <p>Subtotal: <strong>{formatoDinero(subtotal)}</strong></p>
-                  <p>Entrega: <strong>{formatoDinero(costoEntrega)}</strong></p>
-                  <h2 style={{ color: "#3f563b", marginBottom: 0 }}>
-                    Total: {formatoDinero(total)}
-                  </h2>
-                  <small style={{ color: "#666" }}>
-                    El precio definitivo se calcula también en el sistema.
-                  </small>
-                </div>
+                  <div
+  style={{
+    background: "#eef2e6",
+    padding: "22px",
+    borderRadius: "18px",
+    margin: "25px 0",
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: 18,
+  }}
+>
+  <div>
+    <h3 style={{
+      color: "#263d25",
+      margin: "0 0 12px",
+      fontSize: 21,
+    }}>
+      🛒 Total de tu pedido
+    </h3>
 
+    <p style={{ margin: "5px 0", color: "#666" }}>
+      Subtotal: <strong>{formatoDinero(subtotal)}</strong>
+    </p>
+
+    <p style={{ margin: "5px 0", color: "#666" }}>
+      Entrega: <strong>{formatoDinero(costoEntrega)}</strong>
+    </p>
+  </div>
+
+  <strong style={{
+    color: "#263d25",
+    fontSize: 32,
+  }}>
+    {formatoDinero(total)}
+  </strong>
+</div>
                 <button
                   type="submit"
                   disabled={enviandoPedido}
-                  style={{ ...boton, width: "100%" }}
+                 style={{
+  ...boton,
+  width: "100%",
+  padding: "17px",
+  borderRadius: "30px",
+  fontSize: "17px",
+  background: "#3f563b",
+  boxShadow: "0 4px 12px rgba(63,86,59,0.2)",
+}}
                 >
                   {enviandoPedido ? "Registrando pedido..." : "Realizar pedido"}
                 </button>
