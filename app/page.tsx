@@ -33,7 +33,7 @@ export default function Home() {
         </div>
 
         <h1 style={{ color: "#3f563b", fontSize: "38px", marginBottom: "12px" }}>
-          Dashboard Café
+          Granos Nobles
         </h1>
 
         <p style={{ color: "#666", fontSize: "18px", marginBottom: "38px" }}>
@@ -86,7 +86,7 @@ export default function Home() {
         </div>
 
         <p style={{ color: "#888", fontSize: "13px", marginTop: "35px" }}>
-          Dashboard Café · Panel de control y tienda
+          Granos Nobles · Panel de control y tienda
         </p>
       </section>
     </main>
