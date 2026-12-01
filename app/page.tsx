@@ -6,7 +6,7 @@ export default function Home() {
       style={{
         minHeight: "100vh",
         background:
-          "radial-gradient(circle at top, #e8d9c2 0%, #f5efe4 48%, #eee5d7 100%)",
+  "linear-gradient(rgba(245, 239, 228, 0.45), rgba(245, 239, 228, 0.45)), url('/cafe-fondo.jpg') center / cover no-repeat",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
