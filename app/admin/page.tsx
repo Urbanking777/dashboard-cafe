@@ -896,12 +896,12 @@ await cargarPedidos();
                 : "Cuando registres ventas, aquí aparecerá tu gráfica."}
             </div>
           )}
-        </article>
-            </section>
+               </article>
+      </section>
       )}
 
       {admin && (
-      <section className="panel history">
+        <section className="panel history">
         <div className="panel-title">
           <div>
             <h2>Últimas ventas</h2>
