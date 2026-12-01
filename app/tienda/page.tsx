@@ -410,7 +410,7 @@ export default function TiendaPage() {
     src={
       presentacion === "grano"
         ? "/cafe-grano.jpg"
-        : "/cafe-molido.png"
+        : "/cafe-molido.jpg"
     }
     alt={
       presentacion === "grano"
