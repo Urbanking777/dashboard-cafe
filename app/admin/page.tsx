@@ -27,7 +27,22 @@ import {
 
 import { supabase, supabaseConfigured } from "@/lib/supabase";
 import type { Venta } from "@/types/venta";
-
+type Pedido = {
+  id: number | string;
+  cliente_id: string;
+  created_at: string;
+  presentacion: string;
+  tueste: string;
+  gramos: number;
+  cantidad: number;
+  subtotal_mxn: number;
+  entrega: string;
+  direccion_entrega: string | null;
+  costo_entrega_mxn: number;
+  total_mxn: number;
+  forma_pago: string;
+  estado: string;
+};
 const money = (value: number) =>
   new Intl.NumberFormat("es-MX", {
     style: "currency",
@@ -45,6 +60,8 @@ const calcularTotal = (
 
 export default function Home() {
   const [ventas, setVentas] = useState<Venta[]>([]);
+  const [pedidos, setPedidos] = useState<Pedido[]>([]);
+const [loadingPedidos, setLoadingPedidos] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [mensaje, setMensaje] = useState("");
