@@ -368,6 +368,8 @@ const cargarPedidos = useCallback(async () => {
     }
 
     setAdmin(true);
+    await cargarVentas();
+await cargarPedidos();
     setPassword("");
     setUsuario("");
     setMensaje("Sesión de administrador iniciada.");
