@@ -479,7 +479,7 @@ const cargarVentas = useCallback(async () => {
       <main className="auth-shell">
         <section className="auth-card">
           <div className="brand-icon"><Coffee size={24} /></div>
-          <h1>Dashboard Café</h1>
+          <h1>Granos Nobles</h1>
           <p>Falta conectar Supabase. Revisa las variables de entorno de Vercel.</p>
         </section>
       </main>
@@ -492,7 +492,7 @@ const cargarVentas = useCallback(async () => {
         <div className="brand">
           <div className="brand-icon"><Coffee size={23} /></div>
           <div>
-            <strong>Dashboard Café</strong>
+            <strong>Granos Nobles</strong>
             <span>Panel de ventas</span>
           </div>
         </div>
