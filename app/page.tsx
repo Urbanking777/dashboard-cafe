@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 
 export default function Home() {
@@ -6,87 +5,197 @@ export default function Home() {
     <main
       style={{
         minHeight: "100vh",
-        background: "#f7f7f2",
+        background:
+          "radial-gradient(circle at top, #e8d9c2 0%, #f5efe4 48%, #eee5d7 100%)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        padding: "24px",
-        fontFamily: "Arial, sans-serif",
+        padding: "32px 20px",
+        fontFamily: 'Georgia, "Times New Roman", serif',
+        color: "#3b3028",
       }}
     >
-      <section style={{ maxWidth: "850px", width: "100%", textAlign: "center" }}>
+      <section
+        style={{
+          maxWidth: "980px",
+          width: "100%",
+          textAlign: "center",
+        }}
+      >
         <div
           style={{
-            background: "#526b4d",
-            color: "white",
-            width: "76px",
-            height: "76px",
-            borderRadius: "22px",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "8px",
+            padding: "8px 16px",
+            border: "1px solid #c9b99f",
+            borderRadius: "999px",
+            color: "#526044",
+            fontSize: "13px",
+            letterSpacing: "2px",
+            textTransform: "uppercase",
+            marginBottom: "28px",
+          }}
+        >
+          Café con carácter
+        </div>
+
+        <div
+          style={{
+            background: "#263d2d",
+            color: "#fffaf2",
+            width: "82px",
+            height: "82px",
+            borderRadius: "50%",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            fontSize: "38px",
-            margin: "0 auto 22px",
+            fontSize: "40px",
+            margin: "0 auto 24px",
+            boxShadow: "0 12px 30px rgba(38, 61, 45, 0.2)",
           }}
         >
           ☕
         </div>
 
-        <h1 style={{ color: "#3f563b", fontSize: "38px", marginBottom: "12px" }}>
+        <h1
+          style={{
+            color: "#263d2d",
+            fontSize: "clamp(38px, 7vw, 64px)",
+            fontWeight: "normal",
+            letterSpacing: "-1.5px",
+            margin: "0 0 16px",
+          }}
+        >
           Granos Nobles
         </h1>
 
-        <p style={{ color: "#666", fontSize: "18px", marginBottom: "38px" }}>
-          Bienvenido. ¿Cómo deseas ingresar?
+        <p
+          style={{
+            color: "#756657",
+            fontSize: "clamp(16px, 2.5vw, 20px)",
+            lineHeight: 1.7,
+            maxWidth: "600px",
+            margin: "0 auto 44px",
+          }}
+        >
+          El aroma de un buen café comienza aquí.
+          <br />
+          Descubre, disfruta y comparte cada taza.
         </p>
 
         <div
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-            gap: "22px",
+            gap: "24px",
             textAlign: "left",
           }}
         >
           <Link
             href="/tienda"
             style={{
-              background: "white",
-              padding: "30px",
-              borderRadius: "18px",
+              background: "#fffaf2",
+              padding: "32px",
+              borderRadius: "24px",
               textDecoration: "none",
-              color: "#333",
-              border: "1px solid #e5e5dc",
-              boxShadow: "0 5px 20px rgba(0,0,0,0.05)",
+              color: "#3b3028",
+              border: "1px solid #e3d6c4",
+              boxShadow: "0 14px 35px rgba(59, 48, 40, 0.08)",
+              display: "flex",
+              flexDirection: "column",
+              minHeight: "270px",
             }}
           >
-            <div style={{ fontSize: "36px" }}>🛍️</div>
-            <h2 style={{ color: "#3f563b" }}>Soy cliente</h2>
-            <p>Explora nuestros cafés, realiza pedidos y consulta tus compras.</p>
-            <strong style={{ color: "#526b4d" }}>Entrar a la tienda →</strong>
+            <div style={{ fontSize: "34px", marginBottom: "18px" }}>🛍️</div>
+            <h2
+              style={{
+                color: "#263d2d",
+                fontSize: "27px",
+                fontWeight: "normal",
+                margin: "0 0 12px",
+              }}
+            >
+              Para los amantes del café
+            </h2>
+            <p
+              style={{
+                color: "#756657",
+                fontSize: "16px",
+                lineHeight: 1.7,
+                margin: "0 0 28px",
+              }}
+            >
+              Explora nuestros cafés, realiza tus pedidos y consulta tus compras.
+            </p>
+            <strong
+              style={{
+                color: "#263d2d",
+                fontSize: "15px",
+                marginTop: "auto",
+              }}
+            >
+              Descubrir la tienda →
+            </strong>
           </Link>
 
           <Link
             href="/admin"
             style={{
-              background: "white",
-              padding: "30px",
-              borderRadius: "18px",
+              background: "#263d2d",
+              padding: "32px",
+              borderRadius: "24px",
               textDecoration: "none",
-              color: "#333",
-              border: "1px solid #e5e5dc",
-              boxShadow: "0 5px 20px rgba(0,0,0,0.05)",
+              color: "#fffaf2",
+              border: "1px solid #1d3023",
+              boxShadow: "0 14px 35px rgba(38, 61, 45, 0.18)",
+              display: "flex",
+              flexDirection: "column",
+              minHeight: "270px",
             }}
           >
-            <div style={{ fontSize: "36px" }}>🔐</div>
-            <h2 style={{ color: "#3f563b" }}>Soy administrador</h2>
-            <p>Accede al panel de ventas y administra los pedidos de tus clientes.</p>
-            <strong style={{ color: "#526b4d" }}>Entrar al panel →</strong>
+            <div style={{ fontSize: "34px", marginBottom: "18px" }}>🔐</div>
+            <h2
+              style={{
+                color: "#fffaf2",
+                fontSize: "27px",
+                fontWeight: "normal",
+                margin: "0 0 12px",
+              }}
+            >
+              Administración
+            </h2>
+            <p
+              style={{
+                color: "#d9dfd2",
+                fontSize: "16px",
+                lineHeight: 1.7,
+                margin: "0 0 28px",
+              }}
+            >
+              Accede al panel de ventas y administra los pedidos de tus clientes.
+            </p>
+            <strong
+              style={{
+                color: "#e8d9c2",
+                fontSize: "15px",
+                marginTop: "auto",
+              }}
+            >
+              Entrar al panel →
+            </strong>
           </Link>
         </div>
 
-        <p style={{ color: "#888", fontSize: "13px", marginTop: "35px" }}>
-          Granos Nobles · Panel de control y tienda
+        <p
+          style={{
+            color: "#827568",
+            fontSize: "13px",
+            letterSpacing: "1px",
+            marginTop: "38px",
+          }}
+        >
+          GRANOS NOBLES · DEL GRANO A TU TAZA
         </p>
       </section>
     </main>
