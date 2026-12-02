@@ -122,3 +122,58 @@
     font-size: 32px;
   }
 }
+/* Mayor legibilidad en ventas y pedidos */
+.history table th {
+  font-size: 13px;
+  font-weight: 800;
+  color: #49392d;
+  padding: 15px 14px;
+  letter-spacing: 0.3px;
+}
+
+.history table td {
+  font-size: 15px;
+  font-weight: 500;
+  color: #342a22;
+  padding: 17px 14px;
+  border-bottom: 1px solid #e4d8c8;
+}
+
+.history table td strong,
+.history table .amount {
+  font-size: 16px;
+  font-weight: 800;
+  color: #1d3023;
+}
+
+.history .tag {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 10px;
+}
+
+.history .count {
+  font-size: 13px;
+  font-weight: 700;
+  color: #263d2d;
+}
+
+.history table tbody tr:hover {
+  background: #f4ecdf;
+}
+
+@media (max-width: 560px) {
+  .history table th {
+    font-size: 12px;
+  }
+
+  .history table td {
+    font-size: 14px;
+    padding: 15px 12px;
+  }
+
+  .history table td strong,
+  .history table .amount {
+    font-size: 15px;
+  }
+}
