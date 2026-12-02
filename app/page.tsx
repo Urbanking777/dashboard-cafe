@@ -93,8 +93,8 @@ export default function Home() {
             }}
           >
            <img
-  src="/logo-administracion-granos-nobles.png"
-  alt="Administración Granos Nobles"
+  src="/logo-tienda-granos-nobles.png"
+alt="Tienda Granos Nobles"
   style={{
     width: "112px",
     height: "88px",
@@ -164,8 +164,8 @@ export default function Home() {
             }}
           >
             <img
-  src="/logo-tienda-granos-nobles.png"
-  alt="Tienda Granos Nobles"
+  src="/logo-administracion-granos-nobles.png"
+  alt="Administración Granos Nobles"
   style={{
     width: "112px",
     height: "88px",
