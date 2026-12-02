@@ -136,10 +136,11 @@ export default function TiendaPage() {
   email: email.trim(),
   password,
   options: {
-    data: {
-      nombre: nombre.trim(),
-    },
+  data: {
+    nombre: nombre.trim(),
+    rol: "cliente",
   },
+},
 });
 
       if (registroError) {
