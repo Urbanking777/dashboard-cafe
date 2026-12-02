@@ -537,7 +537,25 @@ await cargarPedidos();
     return (
       <main className="auth-shell">
         <section className="auth-card">
-          <div className="brand-icon"><Coffee size={24} /></div>
+          <div className="brand-icon"><svg
+  viewBox="0 0 64 64"
+  width="42"
+  height="42"
+  fill="none"
+  stroke="currentColor"
+  strokeWidth="3"
+  strokeLinecap="round"
+  strokeLinejoin="round"
+>
+  <path d="M19 20 C14 14 23 12 19 5" />
+  <path d="M29 19 C24 13 33 10 29 3" />
+  <path d="M39 20 C34 14 43 12 39 5" />
+  <path d="M10 27 H40 L37 43 Q25 52 13 43 Z" fill="currentColor" stroke="none" />
+  <path d="M40 30 H47 Q57 30 53 39 Q51 44 39 42" />
+  <path d="M17 52 H37" />
+  <path d="M39 34 H60" />
+  <path d="M55 30 L60 34 L55 38" />
+</svg></div>
           <h1>Granos Nobles</h1>
           <p>Falta conectar Supabase. Revisa las variables de entorno de Vercel.</p>
         </section>
