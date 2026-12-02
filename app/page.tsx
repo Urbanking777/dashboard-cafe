@@ -39,25 +39,18 @@ export default function Home() {
           CAFÉ CON CARÁCTER
         </div>
 
-        <div
-          style={{
-            width: "104px",
-            height: "104px",
-            borderRadius: "50%",
-            background: "#a95336",
-            color: "#f8e7c9",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            margin: "0 auto 8px",
-            border: "3px solid rgba(248, 231, 201, 0.8)",
-            boxShadow: "0 5px 18px rgba(35, 20, 10, 0.3)",
-          }}
-        >
-          <Coffee size={58} strokeWidth={1.7} />
-        </div>
-
-        <h1
+      <img
+  src="/logo-principal.png"
+  alt="Granos Nobles - Café con carácter"
+  style={{
+    display: "block",
+    width: "min(100%, 480px)",
+    height: "auto",
+    margin: "0 auto 18px",
+    objectFit: "contain",
+    filter: "drop-shadow(0 5px 12px rgba(35, 20, 10, 0.25))",
+  }}
+/>
           style={{
             color: "#f7e6c7",
             fontSize: "clamp(42px, 7vw, 76px)",
@@ -110,17 +103,18 @@ export default function Home() {
               minHeight: "280px",
             }}
           >
-            <div
-              style={{
-                display: "flex",
-                gap: "10px",
-                color: "#6b351f",
-                marginBottom: "12px",
-              }}
-            >
-              <ShoppingBag size={44} strokeWidth={1.8} />
-              <Coffee size={40} strokeWidth={1.8} />
-            </div>
+           <img
+  src="/logo-administracion-granos-nobles.png"
+  alt="Administración Granos Nobles"
+  style={{
+    width: "112px",
+    height: "88px",
+    objectFit: "contain",
+    objectPosition: "left center",
+    marginBottom: "12px",
+    borderRadius: "8px",
+  }}
+/>
 
             <h2
               style={{
@@ -180,17 +174,18 @@ export default function Home() {
               minHeight: "280px",
             }}
           >
-            <div
-              style={{
-                display: "flex",
-                gap: "10px",
-                color: "#d58a57",
-                marginBottom: "12px",
-              }}
-            >
-              <LockKeyhole size={44} strokeWidth={1.8} />
-              <Coffee size={40} strokeWidth={1.8} />
-            </div>
+            <img
+  src="/logo-tienda-granos-nobles.png"
+  alt="Tienda Granos Nobles"
+  style={{
+    width: "112px",
+    height: "88px",
+    objectFit: "contain",
+    objectPosition: "left center",
+    marginBottom: "12px",
+    borderRadius: "8px",
+  }}
+/>
 
             <h2
               style={{
