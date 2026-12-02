@@ -569,8 +569,8 @@ await cargarPedidos();
         </div>
       </header>
 {admin && (
-<section className="metrics" style={{ marginBottom: 24 }}>
-  <article className="metric">
+<section className="report-grid">
+  <article className="report-card">
     <div className="metric-head">
       <span>Reporte semanal</span>
       <ShoppingBag size={20} />
@@ -602,7 +602,7 @@ await cargarPedidos();
 
   </article>
 
-  <article className="metric">
+  <article className="report-card">
     <div className="metric-head">
       <span>Reporte mensual</span>
       <DollarSign size={20} />
