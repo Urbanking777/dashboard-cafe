@@ -289,15 +289,22 @@ export default function TiendaPage() {
       }}
     >
       <div style={{ maxWidth: "850px", margin: "0 auto" }}>
-        <header style={{ textAlign: "center", marginBottom: "28px" }}>
-          <div style={{ fontSize: "42px" }}>☕</div>
-          <h1 style={{ color: "#3f563b", margin: "8px 0" }}>
-            Granos Nobles
-          </h1>
-          <p style={{ color: "#666" }}>
-            Café en grano y molido, preparado para ti
-          </p>
-        </header>
+       <header style={{ textAlign: "center", marginBottom: "28px" }}>
+  <img
+    src="/logo-principal.png"
+    alt="Granos Nobles - Café con carácter"
+    style={{
+      display: "block",
+      width: "min(100%, 320px)",
+      height: "auto",
+      margin: "0 auto 12px",
+      objectFit: "contain",
+    }}
+  />
+  <p style={{ color: "#666" }}>
+    Café en grano y molido, preparado para ti
+  </p>
+</header>
 
         {!sesionActiva ? (
           <section style={tarjeta}>
