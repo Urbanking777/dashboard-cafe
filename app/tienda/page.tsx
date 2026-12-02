@@ -333,6 +333,19 @@ export default function TiendaPage() {
             </div>
 
             <form onSubmit={enviarFormulario}>
+              {modo === "registro" && (
+  <label style={etiqueta}>
+    Nombre completo
+    <input
+      type="text"
+      required
+      value={nombre}
+      onChange={(e) => setNombre(e.target.value)}
+      style={campo}
+      placeholder="Nombre y apellidos"
+    />
+  </label>
+)}
               <label style={etiqueta}>
                 Correo electrónico
                 <input
