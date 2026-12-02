@@ -29,6 +29,7 @@ const formatoDinero = (cantidad: number) =>
 export default function TiendaPage() {
   const [modo, setModo] = useState<"registro" | "login">("registro");
   const [email, setEmail] = useState("");
+  const [nombre, setNombre] = useState("");
   const [password, setPassword] = useState("");
   const [mensaje, setMensaje] = useState("");
   const [error, setError] = useState("");
