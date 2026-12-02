@@ -51,18 +51,7 @@ export default function Home() {
     filter: "drop-shadow(0 5px 12px rgba(35, 20, 10, 0.25))",
   }}
 />
-          style={{
-            color: "#f7e6c7",
-            fontSize: "clamp(42px, 7vw, 76px)",
-            fontWeight: "bold",
-            letterSpacing: "1px",
-            lineHeight: 1.05,
-            margin: "0 0 12px",
-            textShadow: "2px 3px 4px rgba(28, 17, 10, 0.9)",
-          }}
-        >
-          GRANOS NOBLES
-        </h1>
+         
 
         <p
           style={{
