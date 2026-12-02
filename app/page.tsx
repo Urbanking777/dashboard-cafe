@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Coffee, ShoppingBag, ShieldCheck } from "lucide-react";
+import { Coffee, ShoppingBag, LockKeyhole, ArrowRight } from "lucide-react";
 
 export default function Home() {
   return (
@@ -7,79 +7,77 @@ export default function Home() {
       style={{
         minHeight: "100vh",
         background:
-          "linear-gradient(rgba(245, 239, 228, 0.58), rgba(245, 239, 228, 0.58)), url('/cafe-fondo.jpg') center / cover no-repeat",
+          "linear-gradient(rgba(30, 24, 16, 0.18), rgba(30, 24, 16, 0.22)), url('/cafe-fondo.jpg') center / cover no-repeat",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        padding: "24px 18px",
+        padding: "28px 20px",
         fontFamily: 'Georgia, "Times New Roman", serif',
-        color: "#26352a",
+        color: "#2b1b12",
       }}
     >
       <section
         style={{
-          maxWidth: "1040px",
           width: "100%",
+          maxWidth: "1120px",
           textAlign: "center",
         }}
       >
         <div
           style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "8px",
-            padding: "7px 14px",
-            border: "1px solid #9aa68e",
-            borderRadius: "999px",
-            color: "#354b35",
-            fontSize: "12px",
+            display: "inline-block",
+            padding: "7px 16px",
+            border: "1px solid rgba(61, 39, 25, 0.65)",
+            color: "#2b1b12",
+            background: "rgba(246, 231, 204, 0.65)",
+            fontSize: "13px",
             fontWeight: "bold",
-            letterSpacing: "1.5px",
-            textTransform: "uppercase",
+            letterSpacing: "2px",
             marginBottom: "18px",
-            background: "rgba(255, 250, 242, 0.8)",
           }}
         >
-          Café con carácter
+          CAFÉ CON CARÁCTER
         </div>
 
         <div
           style={{
-            background: "#263d2d",
-            color: "#fffaf2",
-            width: "72px",
-            height: "72px",
-            borderRadius: "20px",
+            width: "104px",
+            height: "104px",
+            borderRadius: "50%",
+            background: "#a95336",
+            color: "#f8e7c9",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            margin: "0 auto 14px",
-            boxShadow: "0 8px 22px rgba(38, 61, 45, 0.25)",
+            margin: "0 auto 8px",
+            border: "3px solid rgba(248, 231, 201, 0.8)",
+            boxShadow: "0 5px 18px rgba(35, 20, 10, 0.3)",
           }}
         >
-          <Coffee size={38} strokeWidth={2.2} />
+          <Coffee size={58} strokeWidth={1.7} />
         </div>
 
         <h1
           style={{
-            color: "#203b29",
-            fontSize: "clamp(38px, 7vw, 64px)",
+            color: "#f7e6c7",
+            fontSize: "clamp(42px, 7vw, 76px)",
             fontWeight: "bold",
-            letterSpacing: "-1.5px",
-            margin: "0 0 10px",
-            lineHeight: 1.1,
+            letterSpacing: "1px",
+            lineHeight: 1.05,
+            margin: "0 0 12px",
+            textShadow: "2px 3px 4px rgba(28, 17, 10, 0.9)",
           }}
         >
-          Granos Nobles
+          GRANOS NOBLES
         </h1>
 
         <p
           style={{
-            color: "#4d5949",
-            fontSize: "clamp(16px, 2.5vw, 20px)",
+            color: "#2b1b12",
+            fontSize: "clamp(17px, 2.5vw, 24px)",
             fontWeight: "bold",
-            lineHeight: 1.5,
-            maxWidth: "600px",
+            lineHeight: 1.35,
+            textShadow: "0 1px 5px rgba(255, 239, 210, 0.8)",
             margin: "0 auto 28px",
           }}
         >
@@ -91,8 +89,8 @@ export default function Home() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-            gap: "18px",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
+            gap: "22px",
             textAlign: "left",
           }}
         >
@@ -100,40 +98,36 @@ export default function Home() {
             href="/tienda"
             className="welcome-card"
             style={{
-              background: "rgba(255, 250, 242, 0.97)",
-              padding: "24px",
-              borderRadius: "20px",
+              background: "rgba(226, 194, 147, 0.97)",
+              padding: "26px 28px",
+              borderRadius: "22px",
               textDecoration: "none",
-              color: "#26352a",
-              border: "1px solid #d4c8b5",
-              boxShadow: "0 12px 30px rgba(20, 30, 20, 0.18)",
+              color: "#2b1b12",
+              border: "1px solid #c49a68",
+              boxShadow: "0 12px 28px rgba(24, 15, 8, 0.35)",
               display: "flex",
               flexDirection: "column",
-              minHeight: "230px",
+              minHeight: "280px",
             }}
           >
             <div
               style={{
-                width: "54px",
-                height: "54px",
-                borderRadius: "15px",
-                background: "#e5ecdf",
-                color: "#304b32",
                 display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                marginBottom: "14px",
+                gap: "10px",
+                color: "#6b351f",
+                marginBottom: "12px",
               }}
             >
-              <ShoppingBag size={29} strokeWidth={2.2} />
+              <ShoppingBag size={44} strokeWidth={1.8} />
+              <Coffee size={40} strokeWidth={1.8} />
             </div>
 
             <h2
               style={{
-                color: "#203b29",
-                fontSize: "25px",
+                color: "#3b2115",
+                fontSize: "clamp(24px, 3vw, 32px)",
                 fontWeight: "bold",
-                lineHeight: 1.2,
+                lineHeight: 1.15,
                 margin: "0 0 10px",
               }}
             >
@@ -142,11 +136,11 @@ export default function Home() {
 
             <p
               style={{
-                color: "#4d5949",
-                fontSize: "15px",
+                color: "#3b291d",
+                fontSize: "18px",
                 fontWeight: "600",
-                lineHeight: 1.55,
-                margin: "0 0 20px",
+                lineHeight: 1.4,
+                margin: "0 0 22px",
               }}
             >
               Explora nuestros cafés, realiza tus pedidos y consulta tus compras.
@@ -154,13 +148,19 @@ export default function Home() {
 
             <strong
               style={{
-                color: "#263d2d",
-                fontSize: "15px",
-                fontWeight: "bold",
+                alignSelf: "flex-start",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "9px",
+                background: "#29432d",
+                color: "#f8e7c9",
+                borderRadius: "999px",
+                padding: "10px 18px",
+                fontSize: "17px",
                 marginTop: "auto",
               }}
             >
-              Descubrir la tienda →
+              Descubrir la tienda <ArrowRight size={19} />
             </strong>
           </Link>
 
@@ -168,40 +168,36 @@ export default function Home() {
             href="/admin"
             className="welcome-card"
             style={{
-              background: "rgba(38, 61, 45, 0.98)",
-              padding: "24px",
-              borderRadius: "20px",
+              background: "rgba(53, 31, 20, 0.97)",
+              padding: "26px 28px",
+              borderRadius: "22px",
               textDecoration: "none",
-              color: "#fffaf2",
-              border: "1px solid #1d3023",
-              boxShadow: "0 12px 30px rgba(38, 61, 45, 0.2)",
+              color: "#f8e7c9",
+              border: "1px solid #6e422b",
+              boxShadow: "0 12px 28px rgba(24, 15, 8, 0.4)",
               display: "flex",
               flexDirection: "column",
-              minHeight: "230px",
+              minHeight: "280px",
             }}
           >
             <div
               style={{
-                width: "54px",
-                height: "54px",
-                borderRadius: "15px",
-                background: "#405b43",
-                color: "#fffaf2",
                 display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                marginBottom: "14px",
+                gap: "10px",
+                color: "#d58a57",
+                marginBottom: "12px",
               }}
             >
-              <ShieldCheck size={29} strokeWidth={2.2} />
+              <LockKeyhole size={44} strokeWidth={1.8} />
+              <Coffee size={40} strokeWidth={1.8} />
             </div>
 
             <h2
               style={{
-                color: "#fffaf2",
-                fontSize: "25px",
+                color: "#f8e7c9",
+                fontSize: "clamp(24px, 3vw, 32px)",
                 fontWeight: "bold",
-                lineHeight: 1.2,
+                lineHeight: 1.15,
                 margin: "0 0 10px",
               }}
             >
@@ -210,11 +206,11 @@ export default function Home() {
 
             <p
               style={{
-                color: "#f0eee5",
-                fontSize: "15px",
+                color: "#f0d9b7",
+                fontSize: "18px",
                 fontWeight: "600",
-                lineHeight: 1.55,
-                margin: "0 0 20px",
+                lineHeight: 1.4,
+                margin: "0 0 22px",
               }}
             >
               Accede al panel de ventas y administra los pedidos de tus clientes.
@@ -222,28 +218,22 @@ export default function Home() {
 
             <strong
               style={{
-                color: "#f1dfc3",
-                fontSize: "15px",
-                fontWeight: "bold",
+                alignSelf: "flex-start",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "9px",
+                background: "#b85e3c",
+                color: "#24160f",
+                borderRadius: "999px",
+                padding: "10px 18px",
+                fontSize: "17px",
                 marginTop: "auto",
               }}
             >
-              Entrar al panel →
+              Entrar al panel <ArrowRight size={19} />
             </strong>
           </Link>
         </div>
-
-        <p
-          style={{
-            color: "#4d5949",
-            fontSize: "12px",
-            fontWeight: "bold",
-            letterSpacing: "1px",
-            marginTop: "22px",
-          }}
-        >
-          GRANOS NOBLES · DEL GRANO A TU TAZA
-        </p>
       </section>
     </main>
   );
