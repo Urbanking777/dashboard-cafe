@@ -131,7 +131,7 @@ export default function TiendaPage() {
     setCargando(true);
     setError("");
     setMensaje("");
-
+    if (modo === "registro") {
     const { data, error: registroError } = await supabase.auth.signUp({
   email: email.trim(),
   password,
