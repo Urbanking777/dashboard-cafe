@@ -710,7 +710,26 @@ await cargarPedidos();
 
       {!admin && (
         <section className="panel" style={{ marginBottom: 24 }}>
-          <div className="panel-title">
+  <div
+    style={{
+      display: "flex",
+      justifyContent: "center",
+      marginBottom: "20px",
+    }}
+  >
+    <img
+      src="/logo-principal.png"
+      alt="Granos Nobles - Café con carácter"
+      style={{
+        width: "220px",
+        maxWidth: "100%",
+        height: "auto",
+        objectFit: "contain",
+      }}
+    />
+  </div>
+
+  <div className="panel-title">
             <div>
               <h2><LockKeyhole size={19} /> Acceso de administrador</h2>
               <p>Inicia sesión para registrar y administrar ventas.</p>
