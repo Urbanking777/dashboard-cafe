@@ -272,3 +272,50 @@
     font-size: 31px;
   }
 }
+/* Logo principal de Granos Nobles */
+.topbar .brand-icon {
+  width: 68px;
+  height: 68px;
+  min-width: 68px;
+  border-radius: 50%;
+  background: #ad5439;
+  color: #f8e8d1;
+  display: grid;
+  place-items: center;
+}
+
+.topbar .brand-icon svg {
+  width: 38px;
+  height: 38px;
+  stroke-width: 2;
+}
+
+.topbar .brand strong {
+  color: #9e4c34;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.topbar .brand span {
+  color: #39251d;
+  font-family: Georgia, serif;
+  font-size: 16px;
+}
+
+@media (max-width: 560px) {
+  .topbar .brand-icon {
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
+  }
+
+  .topbar .brand-icon svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .topbar .brand strong {
+    font-size: 21px;
+  }
+}
