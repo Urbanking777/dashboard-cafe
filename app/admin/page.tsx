@@ -30,6 +30,7 @@ import type { Venta } from "@/types/venta";
 type Pedido = {
   id: number | string;
   cliente_id: string;
+  cliente_nombre?: string;
   created_at: string;
   presentacion: string;
   tueste: string;
@@ -284,11 +285,43 @@ const cargarPedidos = useCallback(async () => {
     .select("*")
     .order("created_at", { ascending: false });
 
-  if (queryError) {
+    if (queryError) {
     setError(queryError.message);
     setPedidos([]);
   } else {
-    setPedidos((data ?? []) as Pedido[]);
+    const lista = (data ?? []) as Pedido[];
+    const idsClientes = [...new Set(lista.map((p) => p.cliente_id))];
+
+    const nombres: Record<string, string> = {};
+
+    if (idsClientes.length > 0) {
+      const { data: perfiles, error: perfilesError } = await supabase
+        .from("perfiles")
+        .select("id, nombre, email")
+        .in("id", idsClientes);
+
+      if (perfilesError) {
+        setError("No se pudieron consultar los clientes: " + perfilesError.message);
+        setPedidos(lista);
+        setLoadingPedidos(false);
+        return;
+      }
+
+      for (const perfil of perfiles ?? []) {
+        nombres[perfil.id] =
+          perfil.nombre?.trim() ||
+          perfil.email ||
+          "Nombre no disponible";
+      }
+    }
+
+    setPedidos(
+      lista.map((pedido) => ({
+        ...pedido,
+        cliente_nombre:
+          nombres[pedido.cliente_id] || "Nombre no disponible",
+      }))
+    );
   }
 
   setLoadingPedidos(false);
@@ -1128,7 +1161,7 @@ const actualizarEstadoPedido = async (
                         timeStyle: "short",
                       })}
                     </td>
-                    <td>{p.cliente_id}</td>
+                    <td>{p.cliente_nombre || "Nombre no disponible"}</td>
                     <td>
                       {p.presentacion === "grano" ? "En grano" : "Molido"}
                     </td>
