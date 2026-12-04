@@ -294,6 +294,36 @@ const cargarPedidos = useCallback(async () => {
   setLoadingPedidos(false);
 }, [comprobarAdmin]);
 
+const actualizarEstadoPedido = async (
+  pedidoId: string,
+  nuevoEstado: string
+) => {
+  if (!supabase) return;
+
+  setMensaje("");
+  setError("");
+
+  const { error: updateError } = await supabase
+    .from("pedidos_cafe")
+    .update({ estado: nuevoEstado })
+    .eq("id", pedidoId);
+
+  if (updateError) {
+    setError("No se pudo actualizar el estado: " + updateError.message);
+    return;
+  }
+
+  setPedidos((actuales) =>
+    actuales.map((pedido) =>
+      pedido.id === pedidoId
+        ? { ...pedido, estado: nuevoEstado }
+        : pedido
+    )
+  );
+
+  setMensaje("Estado del pedido actualizado correctamente.");
+};
+
   useEffect(() => {
     void cargarVentas();
     void cargarPedidos();
@@ -366,7 +396,7 @@ const cargarPedidos = useCallback(async () => {
       setGuardando(false);
       return;
     }
-
+    {
     setAdmin(true);
     await cargarVentas();
 await cargarPedidos();
