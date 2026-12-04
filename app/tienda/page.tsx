@@ -708,15 +708,17 @@ alignItems: "end",
                 >
                   <div
   style={{
-    background: "#eef2e6",
-    padding: "22px",
-    borderRadius: "18px",
-    margin: "25px 0",
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    flexWrap: "wrap",
-    gap: 18,
+    background: "linear-gradient(135deg, #eef2e6 0%, #e2eadb 100%)",
+padding: "26px",
+borderRadius: "22px",
+margin: "28px 0",
+display: "flex",
+justifyContent: "space-between",
+alignItems: "center",
+flexWrap: "wrap",
+gap: 20,
+border: "1px solid #d6e0ce",
+boxShadow: "0 8px 24px rgba(38,61,45,0.08)",
   }}
 >
   <div>
