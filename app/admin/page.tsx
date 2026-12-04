@@ -1166,7 +1166,7 @@ const actualizarEstadoPedido = async (
     <option value="pendiente">Pendiente</option>
     <option value="confirmado">Confirmado</option>
     <option value="preparando">Preparando</option>
-    <option value="listo para entregar">Listo para entregar</option>
+    <option value="listo">Listo para entregar</option>
   </select>
 </td>
 
