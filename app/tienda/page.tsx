@@ -468,11 +468,14 @@ export default function TiendaPage() {
         src="/cafe-grano.jpg"
         alt="Café en grano"
         style={{
-          width: "100%",
-          height: 220,
-          objectFit: "cover",
-          borderRadius: 12,
-        }}
+  width: "100%",
+  height: 250,
+  objectFit: "cover",
+  borderRadius: 16,
+  display: "block",
+  boxShadow: "0 5px 16px rgba(38, 61, 45, 0.12)",
+  transition: "transform 0.3s ease",
+}}
       />
 
       <h2 style={{ color: "#263d25", marginBottom: 5 }}>
@@ -527,11 +530,14 @@ export default function TiendaPage() {
         src="/cafe-molido.jpg"
         alt="Café molido"
         style={{
-          width: "100%",
-          height: 220,
-          objectFit: "cover",
-          borderRadius: 12,
-        }}
+  width: "100%",
+  height: 250,
+  objectFit: "cover",
+  borderRadius: 16,
+  display: "block",
+  boxShadow: "0 5px 16px rgba(38, 61, 45, 0.12)",
+  transition: "transform 0.3s ease",
+}}
       />
 
       <h2 style={{ color: "#263d25", marginBottom: 5 }}>
