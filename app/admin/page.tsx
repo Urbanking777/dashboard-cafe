@@ -295,7 +295,7 @@ const cargarPedidos = useCallback(async () => {
 }, [comprobarAdmin]);
 
 const actualizarEstadoPedido = async (
-  pedidoId: string,
+  pedidoId: string | number,
   nuevoEstado: string
 ) => {
   if (!supabase) return;
