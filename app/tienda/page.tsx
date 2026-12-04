@@ -586,10 +586,11 @@ boxShadow: presentacion === "molido"
 </div>
               <div style={{
   display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-  gap: 18,
-  marginTop: 25,
-  marginBottom: 25,
+gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))",
+gap: 20,
+marginTop: 30,
+marginBottom: 30,
+alignItems: "end",
 }}>
   <label style={etiqueta}>
     ☕ Tueste
