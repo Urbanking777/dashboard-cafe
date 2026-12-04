@@ -759,8 +759,11 @@ boxShadow: "0 8px 24px rgba(38,61,45,0.08)",
     padding: "17px",
     borderRadius: "30px",
     fontSize: "17px",
-    background: "#3f563b",
-    boxShadow: "0 4px 12px rgba(63,86,59,0.2)",
+    background: "linear-gradient(135deg, #526b4d 0%, #263d2d 100%)",
+boxShadow: "0 8px 20px rgba(38,61,45,0.25)",
+letterSpacing: "0.5px",
+fontWeight: 800,
+transition: "all 0.25s ease",
   }}
 >
   {enviandoPedido ? "Registrando pedido..." : "Realizar pedido"}
