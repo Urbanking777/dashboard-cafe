@@ -1145,7 +1145,30 @@ await cargarPedidos();
                         : ""}
                     </td>
                     <td>{p.forma_pago}</td>
-                    <td>{p.estado}</td>
+                    
+<td>
+  <select
+    value={p.estado || "pendiente"}
+    onChange={(e) =>
+      actualizarEstadoPedido(p.id, e.target.value)
+    }
+    style={{
+      padding: "8px",
+      borderRadius: "8px",
+      border: "1px solid #d5d9ce",
+      background: "#f7f7f2",
+      color: "#3f563b",
+      fontWeight: 600,
+      cursor: "pointer",
+    }}
+  >
+    <option value="pendiente">Pendiente</option>
+    <option value="confirmado">Confirmado</option>
+    <option value="preparando">Preparando</option>
+    <option value="listo para entregar">Listo para entregar</option>
+  </select>
+</td>
+
                     <td className="right amount">
                       {money(Number(p.total_mxn))}
                     </td>
