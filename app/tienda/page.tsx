@@ -439,10 +439,12 @@ export default function TiendaPage() {
   </p>
 
   <div style={{
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
-    gap: 20,
-  }}>
+  display: "grid",
+  gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
+  gap: 24,
+  marginTop: 24,
+  alignItems: "stretch",
+}}>
     <button
       type="button"
       onClick={() => setPresentacion("grano")}
