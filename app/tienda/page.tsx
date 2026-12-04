@@ -488,7 +488,9 @@ borderRadius: 22,
 
       <strong style={{
         color: "#526b4d",
-        fontSize: 27,
+        fontSize: 30,
+fontWeight: 800,
+letterSpacing: "-0.5px",
       }}>
         {formatoDinero(55)}
       </strong>
@@ -550,7 +552,9 @@ borderRadius: 22,
 
       <strong style={{
         color: "#526b4d",
-        fontSize: 27,
+        fontSize: 30,
+fontWeight: 800,
+letterSpacing: "-0.5px",
       }}>
         {formatoDinero(125)}
       </strong>
