@@ -808,7 +808,25 @@ transition: "all 0.25s ease",
                         : "Contra entrega"}
                     </p>
                     <p style={{ margin: "8px 0" }}>
-                      Estado: <strong>{pedido.estado}</strong>
+                      <p style={{
+  margin: "12px 0",
+  padding: "12px",
+  borderRadius: "10px",
+  background: "#eef2e6",
+  color: "#3f563b",
+}}>
+  Estado de tu pedido:{" "}
+  <strong>
+    {{
+      pendiente: "Pedido recibido",
+      confirmado: "Compra confirmada",
+      preparando: "Estamos preparando tu café",
+      listo: "Listo para entregar",
+      entregado: "Pedido entregado",
+      cancelado: "Pedido cancelado",
+    }[pedido.estado] || pedido.estado}
+  </strong>
+</p>
                     </p>
                     <strong style={{ color: "#3f563b" }}>
                       Total: {formatoDinero(Number(pedido.total_mxn))}
