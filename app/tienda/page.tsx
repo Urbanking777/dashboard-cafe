@@ -496,9 +496,14 @@ letterSpacing: "-0.5px",
       </strong>
 
       <div style={{
-        marginTop: 12,
-        padding: 12,
-        borderRadius: 30,
+        marginTop: 16,
+padding: 14,
+borderRadius: 30,
+fontSize: 15,
+letterSpacing: "0.3px",
+boxShadow: presentacion === "grano"
+  ? "0 4px 12px rgba(82,107,77,0.22)"
+  : "none",
         background: presentacion === "grano"
           ? "#526b4d"
           : "#f0f0e9",
@@ -560,9 +565,14 @@ letterSpacing: "-0.5px",
       </strong>
 
       <div style={{
-        marginTop: 12,
-        padding: 12,
-        borderRadius: 30,
+        marginTop: 16,
+padding: 14,
+borderRadius: 30,
+fontSize: 15,
+letterSpacing: "0.3px",
+boxShadow: presentacion === "molido"
+  ? "0 4px 12px rgba(82,107,77,0.22)"
+  : "none",
         background: presentacion === "molido"
           ? "#526b4d"
           : "#f0f0e9",
