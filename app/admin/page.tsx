@@ -396,15 +396,16 @@ const actualizarEstadoPedido = async (
       setGuardando(false);
       return;
     }
-    {
+   
     setAdmin(true);
     await cargarVentas();
-await cargarPedidos();
+    await cargarPedidos();
     setPassword("");
     setUsuario("");
     setMensaje("Sesión de administrador iniciada.");
     setGuardando(false);
   };
+
 
   const cerrarSesion = async () => {
     if (!supabase) return;
