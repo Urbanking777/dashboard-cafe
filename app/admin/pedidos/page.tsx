@@ -88,25 +88,37 @@ export default function AdministrarPedidosPage() {
     const lista = (data ?? []) as Pedido[];
     const idsClientes = [...new Set(lista.map((p) => p.cliente_id))];
 
-    const correos: Record<string, string> = {};
+   
+const clientes: Record<string, string> = {};
 
-    if (idsClientes.length > 0) {
-      const { data: perfiles } = await supabase
-        .from("perfiles")
-        .select("id, email")
-        .in("id", idsClientes);
+if (idsClientes.length > 0) {
+  const { data: perfiles, error: perfilesError } = await supabase
+    .from("perfiles")
+    .select("id, email, nombre")
+    .in("id", idsClientes);
 
-      for (const perfil of perfiles ?? []) {
-        correos[perfil.id] = perfil.email ?? "";
-      }
-    }
+  if (perfilesError) {
+    setError("No se pudieron consultar los nombres: " + perfilesError.message);
+    setCargando(false);
+    return;
+  }
 
-    setPedidos(
-      lista.map((pedido) => ({
-        ...pedido,
-        cliente_email: correos[pedido.cliente_id] || "Correo no disponible",
-      }))
-    );
+  for (const perfil of perfiles ?? []) {
+    clientes[perfil.id] =
+      perfil.nombre?.trim() ||
+      perfil.email ||
+      "Nombre no disponible";
+  }
+}
+
+setPedidos(
+  lista.map((pedido) => ({
+    ...pedido,
+    cliente_email:
+      clientes[pedido.cliente_id] || "Nombre no disponible",
+  }))
+);
+
 
     setCargando(false);
   }, []);
