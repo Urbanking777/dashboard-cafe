@@ -449,8 +449,8 @@ export default function TiendaPage() {
       type="button"
       onClick={() => setPresentacion("grano")}
       style={{
-        padding: 12,
-        borderRadius: 18,
+        padding: 16,
+borderRadius: 22,
         border: presentacion === "grano"
           ? "3px solid #526b4d"
           : "1px solid #e5e5df",
@@ -511,8 +511,8 @@ export default function TiendaPage() {
       type="button"
       onClick={() => setPresentacion("molido")}
       style={{
-        padding: 12,
-        borderRadius: 18,
+        padding: 16,
+borderRadius: 22,
         border: presentacion === "molido"
           ? "3px solid #526b4d"
           : "1px solid #e5e5df",
