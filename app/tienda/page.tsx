@@ -739,12 +739,15 @@ boxShadow: "0 8px 24px rgba(38,61,45,0.08)",
     </p>
   </div>
 
-  <strong style={{
-    color: "#263d25",
-    fontSize: 32,
-  }}>
-    {formatoDinero(total)}
-  </strong>
+ <strong style={{
+  color: "#263d25",
+  fontSize: 38,
+  fontWeight: 800,
+  letterSpacing: "-1px",
+  textShadow: "0 2px 5px rgba(38,61,37,0.08)",
+}}>
+  {formatoDinero(total)}
+</strong>
 </div>
 </div>
 <button
