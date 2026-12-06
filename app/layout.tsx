@@ -9,10 +9,10 @@ export const metadata: Metadata = {
 
   manifest: "/manifest.json",
 
-  icons: {
-    icon: "/icon-192.png",
-    apple: "/icon-192.png",
-  },
+ icons: {
+  icon: "/logo-granos-nobles.png",
+  apple: "/logo-granos-nobles.png",
+},
 
   appleWebApp: {
     capable: true,
